@@ -1,4 +1,4 @@
-use lluminant::{Action, World};
+use lluminant::{Action, Observation, World};
 
 #[test]
 fn test_deterministic_stepping() {
@@ -15,9 +15,14 @@ fn test_deterministic_stepping() {
     assert_eq!(result1.dones, result2.dones);
 
     for (obs1, obs2) in result1.observations.iter().zip(result2.observations.iter()) {
-        assert_eq!(obs1.len(), obs2.len());
-        for (o1, o2) in obs1.iter().zip(obs2.iter()) {
-            assert!((o1 - o2).abs() < f32::EPSILON);
+        match (obs1, obs2) {
+            (Observation::Vector(v1), Observation::Vector(v2)) => {
+                assert_eq!(v1.len(), v2.len());
+                for (o1, o2) in v1.iter().zip(v2.iter()) {
+                    assert!((o1 - o2).abs() < f32::EPSILON);
+                }
+            }
+            _ => panic!("Expected vector observations"),
         }
     }
 

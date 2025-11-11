@@ -1,4 +1,4 @@
-use lluminant::{Action, World};
+use lluminant::{Action, Observation, World};
 
 #[test]
 fn test_world_creation() {
@@ -17,9 +17,14 @@ fn test_reset_functionality() {
     assert_eq!(world.step_count(), 0);
 
     for (o1, o2) in obs1.iter().zip(obs2.iter()) {
-        assert_eq!(o1.len(), o2.len());
-        for (v1, v2) in o1.iter().zip(o2.iter()) {
-            assert!((v1 - v2).abs() < f32::EPSILON);
+        match (o1, o2) {
+            (Observation::Vector(v1), Observation::Vector(v2)) => {
+                assert_eq!(v1.len(), v2.len());
+                for (val1, val2) in v1.iter().zip(v2.iter()) {
+                    assert!((val1 - val2).abs() < f32::EPSILON);
+                }
+            }
+            _ => panic!("Expected vector observations"),
         }
     }
 }

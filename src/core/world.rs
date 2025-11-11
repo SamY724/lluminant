@@ -1,18 +1,7 @@
 use rand::{Rng, SeedableRng};
 use rand_chacha::ChaCha8Rng;
 
-#[derive(Debug, Clone)]
-pub enum Action {
-    Discrete(i32),
-    Continuous(Vec<f32>),
-}
-
-#[derive(Debug, Default)]
-pub struct StepResult {
-    pub observations: Vec<Vec<f32>>,
-    pub rewards: Vec<f32>,
-    pub dones: Vec<bool>,
-}
+use super::types::{Action, AgentInfo, Observation, Seed, StepResult, Timestep};
 
 pub struct World {
     rng: ChaCha8Rng,
@@ -21,7 +10,7 @@ pub struct World {
 }
 
 impl World {
-    pub fn new(seed: u64, n_agents: usize) -> Self {
+    pub fn new(seed: Seed, n_agents: usize) -> Self {
         Self {
             rng: ChaCha8Rng::seed_from_u64(seed),
             step_count: 0,
@@ -29,12 +18,12 @@ impl World {
         }
     }
 
-    pub fn reset(&mut self, seed: u64) -> Vec<Vec<f32>> {
+    pub fn reset(&mut self, seed: Seed) -> Vec<Observation> {
         self.rng = ChaCha8Rng::seed_from_u64(seed);
         self.step_count = 0;
 
         (0..self.n_agents)
-            .map(|_| vec![self.rng.gen::<f32>(), self.rng.gen::<f32>()])
+            .map(|_| Observation::Vector(vec![self.rng.gen::<f32>(), self.rng.gen::<f32>()]))
             .collect()
     }
 
@@ -42,21 +31,31 @@ impl World {
         self.step_count += 1;
 
         let observations = (0..self.n_agents)
-            .map(|_| vec![self.rng.gen::<f32>(), self.rng.gen::<f32>()])
+            .map(|_| Observation::Vector(vec![self.rng.gen::<f32>(), self.rng.gen::<f32>()]))
             .collect();
 
         let rewards = (0..self.n_agents).map(|_| self.rng.gen::<f32>()).collect();
 
         let dones = vec![false; self.n_agents];
 
+        let info = (0..self.n_agents)
+            .map(|id| AgentInfo {
+                id,
+                position: Some((self.rng.gen::<f32>(), self.rng.gen::<f32>())),
+                energy: Some(self.rng.gen::<f32>()),
+                metadata: std::collections::HashMap::new(),
+            })
+            .collect();
+
         StepResult {
             observations,
             rewards,
             dones,
+            info,
         }
     }
 
-    pub fn step_count(&self) -> u64 {
+    pub fn step_count(&self) -> Timestep {
         self.step_count
     }
 }
