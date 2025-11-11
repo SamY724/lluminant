@@ -1,5 +1,5 @@
+use rand::{Rng, SeedableRng};
 use rand_chacha::ChaCha8Rng;
-use rand::{SeedableRng, Rng};
 
 #[derive(Debug, Clone)]
 pub enum Action {
@@ -45,9 +45,7 @@ impl World {
             .map(|_| vec![self.rng.gen::<f32>(), self.rng.gen::<f32>()])
             .collect();
 
-        let rewards = (0..self.n_agents)
-            .map(|_| self.rng.gen::<f32>())
-            .collect();
+        let rewards = (0..self.n_agents).map(|_| self.rng.gen::<f32>()).collect();
 
         let dones = vec![false; self.n_agents];
 

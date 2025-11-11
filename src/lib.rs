@@ -1,3 +1,3 @@
 pub mod world;
 
-pub use world::{World, Action, StepResult};
+pub use world::{Action, StepResult, World};

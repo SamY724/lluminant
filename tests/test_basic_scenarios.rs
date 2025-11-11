@@ -1,4 +1,4 @@
-use marl_sim::{World, Action};
+use marl_sim::{Action, World};
 
 #[test]
 fn test_world_creation() {
