@@ -570,6 +570,27 @@ dependencies = [
 ]
 
 [[package]]
+name = "lluminant"
+version = "0.1.0"
+dependencies = [
+ "ahash",
+ "bytes",
+ "criterion",
+ "nalgebra",
+ "numpy",
+ "pixels",
+ "pyo3",
+ "rand",
+ "rand_chacha",
+ "rayon",
+ "serde",
+ "serde_json",
+ "tokio",
+ "tracing",
+ "tracing-subscriber",
+]
+
+[[package]]
 name = "lock_api"
 version = "0.4.14"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -591,27 +612,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "62bb907fe88d54d8d9ce32a3cceab4218ed2f6b7d35617cafe9adf84e43919cb"
 dependencies = [
  "libc",
-]
-
-[[package]]
-name = "marl_sim"
-version = "0.1.0"
-dependencies = [
- "ahash",
- "bytes",
- "criterion",
- "nalgebra",
- "numpy",
- "pixels",
- "pyo3",
- "rand",
- "rand_chacha",
- "rayon",
- "serde",
- "serde_json",
- "tokio",
- "tracing",
- "tracing-subscriber",
 ]
 
 [[package]]

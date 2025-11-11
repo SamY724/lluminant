@@ -1,10 +1,10 @@
 [package]
-name = "marl_sim"
+name = "lluminant"
 version = "0.1.0"
 edition = "2021"
 
 [lib]
-name = "marl_sim"
+name = "lluminant"
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]

@@ -1,4 +1,4 @@
-use marl_sim::{Action, World};
+use lluminant::{Action, World};
 
 #[test]
 fn test_deterministic_stepping() {

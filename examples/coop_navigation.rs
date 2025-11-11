@@ -1,4 +1,4 @@
-use marl_sim::{Action, World};
+use lluminant::{Action, World};
 
 fn main() {
     let mut world = World::new(42, 4);

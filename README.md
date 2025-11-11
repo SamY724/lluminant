@@ -14,7 +14,7 @@ A high-performance, deterministic, extensible multi-agent environment simulator 
 ## Quick Start
 
 ```rust
-use marl_sim::{World, VecEnv};
+use lluminant::{World, VecEnv};
 
 // Create a single environment
 let mut world = World::new(42, 4); // seed=42, 4 agents
@@ -32,7 +32,7 @@ let results = vec_env.step(actions_batch);
 ## Python Usage
 
 ```python
-from marl_sim import PyVecEnv
+from lluminant import PyVecEnv
 
 env = PyVecEnv(n_envs=8, seed=42, scenario="cooperative_nav")
 obs = env.reset()
